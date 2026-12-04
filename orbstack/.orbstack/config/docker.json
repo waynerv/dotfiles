@@ -1,0 +1,20 @@
+{
+  "builder": {
+    "gc": {
+      "enabled": true,
+      "defaultKeepStorage": "20GB",
+      "policy": [
+        {
+          "keepStorage": "10GB",
+          "filter": [
+            "unused-for=720h"
+          ]
+        },
+        {
+          "keepStorage": "20GB",
+          "all": true
+        }
+      ]
+    }
+  }
+}
