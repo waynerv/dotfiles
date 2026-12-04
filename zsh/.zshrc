@@ -109,6 +109,7 @@ source $ZSH/oh-my-zsh.sh
 # alias zshconfig="mate ~/.zshrc"
 # alias ohmyzsh="mate ~/.oh-my-zsh"
 [[ -f ~/.aliases ]] && source ~/.aliases
+[[ -f ~/.zshrc.local ]] && source ~/.zshrc.local
 
 # To customize prompt, run `p10k configure` or edit ~/.p10k.zsh.
 [[ -f ~/.p10k.zsh ]] && source ~/.p10k.zsh
@@ -146,3 +147,7 @@ eval "$(zoxide init zsh)"
 
 # Amp CLI
 export PATH="/Users/waynerv/.amp/bin:$PATH"
+
+
+# Added by Antigravity CLI installer
+export PATH="/Users/waynerv/.local/bin:$PATH"

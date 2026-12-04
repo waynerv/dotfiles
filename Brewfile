@@ -1,6 +1,6 @@
+tap "abue-ammar/tinycast", trusted: true
 tap "anomalyco/tap"
 tap "hudochenkov/sshpass"
-tap "modem-dev/tap"
 tap "morantron/tmux-fingers"
 # Record and share terminal sessions
 brew "asciinema"
@@ -36,6 +36,8 @@ brew "git"
 brew "git-delta"
 # Trim your git remote tracking branches that are merged or gone
 brew "git-trim"
+# Open-source GitLab command-line tool
+brew "glab"
 # Render markdown on the CLI
 brew "glow"
 # GNU implementation of the famous stream editor
@@ -52,6 +54,8 @@ brew "helm"
 brew "herdr"
 # Configurable static site generator
 brew "hugo"
+# Review-first terminal diff viewer for agent-authored changesets
+brew "hunk"
 # Feature-rich interactive Jira CLI
 brew "jira-cli"
 # Lightweight and flexible command-line JSON processor
@@ -107,36 +111,36 @@ brew "yq"
 # Shell extension to navigate your filesystem faster
 brew "zoxide"
 # The AI coding agent built for the terminal.
-brew "anomalyco/tap/opencode", trusted: true
+brew "anomalyco/tap/opencode", pin: true, trusted: true
 brew "hudochenkov/sshpass/sshpass", trusted: true
-# Desktop-inspired terminal diff viewer for agent-authored changesets
-brew "modem-dev/tap/hunk", trusted: true
 # mouseless terminal interaction
 brew "morantron/tmux-fingers/tmux-fingers", trusted: true
+# Terminal interface for Antigravity agents
+cask "antigravity-cli"
+# Configuration manager for AI coding agents
+cask "cc-switch"
 # OpenAI's coding agent that runs in your terminal
 cask "codex"
 # AI-powered software engineering agent by Factory
 cask "droid"
 # Terminal emulator that uses platform-native UI and GPU acceleration
 cask "ghostty"
+# 2D and 3D game engine
+cask "godot"
 # Free and open-source media player
 cask "iina"
-# Tool for multi-language users
-cask "input-source-pro"
+# Tool to prevent the system from going into sleep mode
+cask "keepingyouawake"
 # Smooths scrolling and set mouse scroll directions independently
 cask "mos"
 # Knowledge base that works on top of a local folder of plain text Markdown files
 cask "obsidian"
 # Replacement for Docker Desktop
 cask "orbstack"
-# Control your tools with a few keystrokes
-cask "raycast"
+# Application launcher and productivity tool
+cask "tinycast"
 # Configurable document editor that supports Markdown
 cask "typora"
-# Open-source code editor
-cask "visual-studio-code"
-# Binary releases of VS Code without MS branding/telemetry/licensing
-cask "vscodium"
 mas "CotEditor", id: 1024640650
 mas "Quantumult X", id: 1443988620
 mas "RG-SSLVPN", id: 1603182638
@@ -149,5 +153,5 @@ mas "飞书", id: 1551632588
 uv "specify-cli"
 uv "thefuck"
 uv "tldr"
-npm "@earendil-works/pi-coding-agent"
+npm "@playwright/cli"
 npm "corepack"

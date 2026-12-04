@@ -52,7 +52,7 @@ brew install git
 5. restore dotfiles using stow:
 
     ```bash
-    mkdir -p ~/.config ~/.ssh
+    mkdir -p ~/.config ~/.ssh ~/.orbstack/config ~/.docker/buildx
     cd ~/dotfiles && stow --adopt */
     git reset --hard
     ```

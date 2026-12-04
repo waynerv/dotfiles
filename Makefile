@@ -5,6 +5,6 @@ delete:
 	stow --verbose --target=$$HOME --delete */
 
 backup:
-	brew bundle dump --no-vscode --no-go --describe --force --file=~/dotfiles/Brewfile
+	brew bundle dump --no-vscode --no-go --force --file=~/dotfiles/Brewfile
 	git diff
 
