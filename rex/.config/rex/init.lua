@@ -34,8 +34,21 @@ local function active_window_id(session_id)
 	return assert(matches.results[1].target, "No active tab").window_id
 end
 
-local function select_tab(session_id, window_id)
-	rex.client.queue("session.select", { session_id = session_id, window_id = window_id })
+local function select_tab(ctx, session_id, window_id)
+	if ctx.server then
+		-- Session IDs and client connections are scoped to the host that owns the tab.
+		local attached = assert(rex.call("session.attach", { session_id = session_id }))
+		assert(rex.call("client.perform", {
+			client_id = attached.client_id,
+			action = "session.select",
+			args = { session_id = session_id, window_id = window_id or attached.view.active_window_id },
+		}))
+	else
+		rex.client.queue("session.select", {
+			session_id = session_id,
+			window_id = window_id or active_window_id(session_id),
+		})
+	end
 end
 
 -- Use the session API to wrap within the current session's tabs only.
@@ -48,7 +61,7 @@ for key, direction in pairs({ n = "next", p = "previous" }) do
 		run = function(ctx)
 			local session_id = assert(ctx.session_id, "No current session")
 			assert(rex.session[method]({ session_id = session_id, wrap = true }))
-			select_tab(session_id, active_window_id(session_id))
+			select_tab(ctx, session_id)
 		end,
 	})
 	prefix_bind(key, name)
@@ -63,7 +76,7 @@ rex.action({
 		local view = assert(rex.session.view({ session_id = session_id }))
 		local tab = view.windows[args.index]
 		if tab then
-			select_tab(session_id, tab.window_id)
+			select_tab(ctx, session_id, tab.window_id)
 		end
 	end,
 })
@@ -90,11 +103,11 @@ prefix_bind("r", "client.config.reload")
 prefix_bind("b", "client.sidebar.toggle")
 
 -- Last focused session & tab
-local function focus_recent(filter)
+local function focus_recent(ctx, filter)
 	local target = assert(rex.call("focus_history.reverse", filter))
 	if target.reversed then
 		-- The server moved focus; show that tab in the invoking client too.
-		select_tab(target.session_id, target.window_id)
+		select_tab(ctx, target.session_id, target.window_id)
 	end
 end
 
@@ -102,7 +115,7 @@ rex.action({
 	name = "last_session",
 	title = "Switch to last session",
 	run = function(ctx)
-		focus_recent({ not_session_id = assert(ctx.session_id, "No current session") })
+		focus_recent(ctx, { not_session_id = assert(ctx.session_id, "No current session") })
 	end,
 })
 prefix_bind("shift+s", "last_session")
@@ -112,7 +125,7 @@ rex.action({
 	title = "Switch to last tab in current session",
 	run = function(ctx)
 		local session_id = assert(ctx.session_id, "No current session")
-		focus_recent({ session_id = session_id, not_window_id = active_window_id(session_id) })
+		focus_recent(ctx, { session_id = session_id, not_window_id = active_window_id(session_id) })
 	end,
 })
 prefix_bind("space", "last_tab_in_session")
